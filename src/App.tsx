@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { parseMarkdown } from "../lib/markdown.tsx";
 import exampleMd from "./example.md?raw";
+import DevEnvironment from '../components/DevEnvironment';
 
 export default function App() {
   const [html, setHtml] = useState("");
@@ -14,13 +15,13 @@ export default function App() {
       setFm(r.frontmatter);
       setComponents(r.components);
     });
+
   }, []);
 
   useEffect(() => {
     const socket = new WebSocket("ws://localhost:3000/ws");
 
     socket.onopen = () => {
-      console.log("WebSocket connected");
     };
 
     socket.onmessage = (event) => {
@@ -33,11 +34,10 @@ export default function App() {
     };
 
     socket.onerror = (err) => {
-      console.error("WebSocket error:", err);
+      console.log(err)
     };
 
     socket.onclose = () => {
-      console.log("WebSocket closed");
     };
 
     return () => socket.close();

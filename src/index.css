@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+a {
+  color: #4ca2ff !important;
+  text-decoration: none;
+}
+
+code {
+  color: #4ca2ff !important;
+}
+
+.no-blue {
+  color: inherit !important;
+}
+
 body {
   background-color: #000000;
   color: #ffffff;
